@@ -23,6 +23,7 @@ This repository packages recurring working habits, output formats, review criter
 | [`write-youzi-prd`](skills/write-youzi-prd/SKILL.md) | PRD Authoring | Writes structured Chinese PRDs using page/module rule tables, switching cleanly between regular and dense-branch formats |
 | [`formalize-recommendation-strategy`](skills/formalize-recommendation-strategy/SKILL.md) | Strategy Formalization | Translates natural-language recommendation rules into aligned definitions, data checks, formulas, features, SQL/Python pseudocode, and A/B test plans |
 | [`review-recommendation-strategy`](skills/review-recommendation-strategy/SKILL.md) | Strategy Cross-Review | Audits a formalized algorithm spec against the original product strategy from a user/product lens, producing plain-language translations, findings, and a decision list |
+| [`ux-writer`](skills/ux-writer/SKILL.md) | UI Copy & UX Writing | Four-stage UX Writer workflow (strategy → per-screen info hierarchy → write → review) to remove AI filler and narration from UI copy |
 | [`review-frontend-production`](skills/review-frontend-production/SKILL.md) | Frontend QA & Audit | Runs quick health checks or full page-by-page, component-by-component audits on AI-generated/prototype frontends with Python stdlib ledger scripts |
 
 ## What Each Skill Solves
@@ -31,6 +32,7 @@ This repository packages recurring working habits, output formats, review criter
 - **`write-youzi-prd`**: Keeps UI display logic and interaction logic clearly separated (`Prototype & UI Notes | Module | Display Logic | Interaction Logic`), and splits dense branches/copy into dedicated lookup tables without cluttering a single cell.
 - **`formalize-recommendation-strategy`**: Bridges the gap between product intent and engineering implementation across six structured sections, routing undecided parameters to an explicit product decision checklist instead of silently inventing defaults.
 - **`review-recommendation-strategy`**: Helps PMs catch silent drift in ranking formulas, missing-value defaults, and eligibility thresholds before engineering starts, with side-by-side citations to both documents.
+- **`ux-writer`**: Fixes the structural root causes of AI-written UI copy (narration, button sentences, PPT-like empty states, generic errors) by defining a concise copy strategy card and per-screen information hierarchy before editing any text.
 - **`review-frontend-production`**: Catches real UI, state, accessibility, and delivery issues in Vibe-Coded frontends. Supports both `quick` triage and `full` ledger-backed audits, bundled with zero-dependency Python 3 discovery and ledger validation scripts.
 
 ## Recommended Workflow 🍊
@@ -46,7 +48,7 @@ Recommendation Strategy Formalization (Skill: formalize-recommendation-strategy)
   ↓
 Cross-Document Strategy Review (Skill: review-recommendation-strategy)
   ↓
-AI-Assisted Implementation (Human + Coding Agent / IDE)
+AI-Assisted Implementation (Human + Coding Agent / IDE; UI copy via Skill: ux-writer)
   ↓
 Frontend Quality Audit (Skill: review-frontend-production)
 ```
@@ -63,7 +65,7 @@ Clone the repository and copy the Skills you need into your local Agent skills d
 git clone https://github.com/Uz912/youzi-skills.git
 cd youzi-skills
 
-# Install all 5 Skills into Codex local skills directory
+# Install all 6 Skills into Codex local skills directory
 cp -R skills/* ~/.codex/skills/
 
 # Or install a single Skill
@@ -89,8 +91,7 @@ python3 -B scripts/audit_ledger.py check examples/source-only/audit.json --requi
 
 ## Roadmap
 
-- Refine edge cases and add fictional before/after examples based on ongoing real-world use.
-- Evaluate open-sourcing `ux-writer` (a four-stage UI copywriting & review Skill) in a future release.
+- Refine edge cases and add fictional before/after examples based on ongoing real-world use across the 6 Skills.
 
 ## Contributing
 
@@ -98,7 +99,7 @@ Issues and constructive feedback are welcome. Please read [CONTRIBUTING.md](CONT
 
 ## License
 
-License selection is pending final author confirmation prior to public release. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
 
 ## Author
 

@@ -23,6 +23,7 @@
 | [`write-youzi-prd`](skills/write-youzi-prd/SKILL.md) | 产品需求文档 | 按页面与模块规则表写中文 PRD，自动区分常规四列表与繁重信息拆表模式 |
 | [`formalize-recommendation-strategy`](skills/formalize-recommendation-strategy/SKILL.md) | 推荐策略形式化 | 把自然语言版推荐策略转成口径、数据摸底、数学公式、特征、伪代码与 A/B 实验方案 |
 | [`review-recommendation-strategy`](skills/review-recommendation-strategy/SKILL.md) | 策略交叉评审 | 站在产品和用户视角逐节对照原策略与算法形式化文档，输出人话解读、质疑与拍板清单 |
+| [`ux-writer`](skills/ux-writer/SKILL.md) | 界面文案与体验 | 四阶段界面文案设计助手（定策略→逐屏排信息→写→审），消除 AI 生成界面中的旁白废话与模板腔 |
 | [`review-frontend-production`](skills/review-frontend-production/SKILL.md) | 前端质量验收 | 针对 Vibe Coding / 原型前端执行快速体检或逐页逐组件完整审查，附台账脚本与验收条件 |
 
 ## 每个 Skill 解决什么问题
@@ -39,7 +40,10 @@
 ### 4. `review-recommendation-strategy` — 推荐策略双文档评审
 拿到算法形式化方案后，产品很难一眼看出某个公式或默认值上线后会改变谁的曝光。这个 Skill 逐节对照“原策略”与“形式化文档”，输出三部分：**人话解读**（带假设用户样例）、**双文档定位的质疑清单**，以及按影响排序的**拍板清单**（影响排序结果 / 影响用户体验 / 仅写法问题）。
 
-### 5. `review-frontend-production` — 前端工程审查助手
+### 5. `ux-writer` — 界面文案设计助手
+AI 写界面时常把“给用户看的话”写成“给提需求者的汇报”：按钮写成句子、空态像 PPT、报错只写“出错了”。这个 Skill 按四阶段工作：**定策略（定位、用户三问、语气表、词表）→ 逐屏排信息（常驻 / 按需 / 交给控件 / 不展示）→ 写 → 审**，支持直接审查代码、截图或文案清单，只改文案和文案所在控件，不乱动布局与配色。
+
+### 6. `review-frontend-production` — 前端工程审查助手
 AI 生成的前端经常“第一眼能看，一用全是边界坑”。这个 Skill 支持两种深度：
 - **快速体检（quick）**：聚焦核心用户旅程，快速找出高优问题与修复顺序。
 - **完整审查（full）**：逐页、逐状态、逐组件建立覆盖台账、重构任务和验收条件，并附带纯 Python 标准库的发现脚本与台账校验脚本（`scripts/discover_frontend.py`、`scripts/audit_ledger.py`）。
@@ -63,7 +67,7 @@ AI 生成的前端经常“第一眼能看，一用全是边界坑”。这个 S
   ↓
 策略交叉审查（Skill: review-recommendation-strategy）
   ↓
-AI 辅助开发（人工 + 编码 Agent / IDE）
+AI 辅助开发（人工 + 编码 Agent / IDE；界面文案配合 Skill: ux-writer）
   ↓
 前端质量验收（Skill: review-frontend-production）
 ```
@@ -80,7 +84,7 @@ AI 辅助开发（人工 + 编码 Agent / IDE）
 git clone https://github.com/Uz912/youzi-skills.git
 cd youzi-skills
 
-# 安装全部 5 个 Skills 到 Codex 本地目录
+# 安装全部 6 个 Skills 到 Codex 本地目录
 cp -R skills/* ~/.codex/skills/
 
 # 或者只安装单个 Skill，例如 write-youzi-prd
@@ -110,6 +114,9 @@ python3 -B scripts/audit_ledger.py check examples/source-only/audit.json --requi
 - **推荐策略交叉评审**：
   > 使用 `$review-recommendation-strategy`，对照原策略文档和这份算法形式化文档逐节核对，重点看新用户冷启动和缺失值处理有没有偏离原意，给我人话解读、质疑清单和拍板清单。
 
+- **界面文案审查**：
+  > 使用 `$ux-writer`，帮我审查当前前端项目里所有用户看得见的界面文案，先出文案策略卡、逐屏减法结果和按严重程度排序的修改表，不要直接改代码。
+
 - **前端质量体检**：
   > 使用 `$review-frontend-production`，快速体检当前目录的前端项目，重点看表单提交、空态/报错态和移动端 375px 适配，先输出问题与修复顺序，不要直接改源码。
 
@@ -123,8 +130,7 @@ python3 -B scripts/audit_ledger.py check examples/source-only/audit.json --requi
 
 ## 更新计划
 
-- 持续根据真实项目反馈微调现有 5 个 Skills 的边界条件与示例。
-- 评估将私有库中同样已趋成熟的 `ux-writer`（界面文案设计助手）纳入后续公开版本。
+- 持续根据真实项目反馈微调现有 6 个 Skills 的边界条件与示例。
 - 补充更多虚构业务场景的输入/输出对照示例。
 
 ## 贡献方式
@@ -133,7 +139,7 @@ python3 -B scripts/audit_ledger.py check examples/source-only/audit.json --requi
 
 ## License
 
-当前处于公开发布前审阅阶段，开源许可证待作者确认后在 [LICENSE](LICENSE) 中正式生效。
+本项目采用 [MIT License](LICENSE) 开源。
 
 ## 作者
 

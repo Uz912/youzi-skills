@@ -1,6 +1,6 @@
 # 完整工作流示例（虚构场景）
 
-> 以下所有业务名称、规则数值与页面均为虚构示例，仅用于演示 5 个 Skill 如何串联调用。
+> 以下所有业务名称、规则数值与页面均为虚构示例，仅用于演示 6 个 Skill 如何串联调用。
 
 ## 虚构背景
 
@@ -38,7 +38,13 @@
 输出人话解读、质疑清单和拍板清单。
 ```
 
-## Step 4：前端质量体检（`review-frontend-production`）
+## Step 4：界面文案审查（`ux-writer`）
+
+```text
+使用 $ux-writer，审查 ./demo-bookfeed-web 里首页卡片、空态、举报弹窗和报错提示的界面文案，先输出文案策略卡、逐屏减法结果和修改对照表，暂不直接改代码。
+```
+
+## Step 5：前端质量体检（`review-frontend-production`）
 
 ```text
 使用 $review-frontend-production，对 ./demo-bookfeed-web 目录做一次快速体检（quick 模式，audit_plan 不改源码），重点检查：
