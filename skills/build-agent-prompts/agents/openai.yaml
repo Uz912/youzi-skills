@@ -1,0 +1,4 @@
+interface:
+  display_name: "构建 Agent 工作提示词"
+  short_description: "结合具体任务定义专业判断、协作方式与验收标准，生成可直接使用的 Agent 提示词"
+  default_prompt: "使用 $build-agent-prompts，先理解我的任务和交付要求，再构建包含专业判断、工作方式和验收标准的 Agent 提示词。"

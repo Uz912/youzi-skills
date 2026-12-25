@@ -1,0 +1,13 @@
+interface:
+  display_name: "柚子的 PRD 撰写规范"
+  short_description: "按柚子的页面规则表撰写需求，常规用四列表，繁重信息拆分支关系与逐路径文案，支持混用"
+  default_prompt: "使用 $write-youzi-prd，将当前已确认方案整理成 PRD：常规用原型及UI注、模块、展示、交互四列表；繁重信息保留通用页表，拆分支关系与逐路径文案。"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  products:
+  - "chatgpt"
+  - "codex"
+  - "api"
+  - "atlas"
+  allow_implicit_invocation: true
